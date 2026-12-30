@@ -7,7 +7,7 @@ description: '云合響应，一档VERNIY.SITE的杂谈连载，此为创刊号�
 ---
 
 > *Can ... you ... hear ... me?*
-> 
+>
 > *Absolutely.*
 >
 > ———— 美剧《疑犯追踪》，Root 接到 The Machine 的电话。
