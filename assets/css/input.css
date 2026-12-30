@@ -5,8 +5,7 @@
 
 @source "../../layouts/**/*.html";
 @source "../../content/**/*.md";
-@source "../../themes/pehtheme-hugo/layouts/**/*.html";
-@source "../../themes/pehtheme-hugo/assets/**/*.js";
+@source "../js/**/*.js";
 
 @layer components {
   .insert-link {

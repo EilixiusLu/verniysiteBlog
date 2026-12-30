@@ -1,7 +1,6 @@
 baseURL      = 'https://verniy.site/'
 languageCode = 'zh-CN'
 title        = 'VERNIY.SITE'
-theme        = 'pehtheme-hugo'
 
 summaryLength = 20
 
