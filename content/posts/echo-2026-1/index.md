@@ -4,7 +4,6 @@ draft: true
 title: '云合響应 - 2026第一期（创刊号）'
 categories: ['Blog']
 description: '云合響应，一档VERNIY.SITE的杂谈连载，此为创刊号。'
-image: 'image/echo-1.webp'
 ---
 
 > *Can ... you ... hear ... me?*
