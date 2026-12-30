@@ -5,7 +5,7 @@
 
     // Function to hide all elements except the target
     function hideAllExcept(targetElement) {
-        document.querySelectorAll(".hidden").forEach((element) => {
+        document.querySelectorAll(".open").forEach((element) => {
             if (element !== targetElement) {
                 element.classList.add("close"); // Hide the element
                 element.classList.remove("open"); // Close previously open elements
@@ -19,6 +19,7 @@
         hideAllExcept(targetElement);
         targetElement.classList.toggle("close", !isHidden);
         targetElement.classList.toggle("open", isHidden);
+        if (isHidden) targetElement.querySelector('input[type="search"]')?.focus();
     }
 
     toggleButtons.forEach((button) => {
