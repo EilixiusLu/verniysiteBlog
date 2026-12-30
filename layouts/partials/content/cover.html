@@ -1,0 +1,11 @@
+{{- /* Explicit image URLs and legacy assets take precedence over automatic cover discovery. */ -}}
+{{- $src := .Params.image -}}
+{{- $image := false -}}
+{{- if $src -}}
+  {{- if not (or (hasPrefix $src "http") (hasPrefix $src "/")) -}}
+    {{- $image = or (.Resources.Get $src) (resources.Get $src) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $image = .Resources.GetMatch "cover.{webp,jpg,jpeg,png,gif,svg}" -}}
+{{- end -}}
+{{- return (or $image $src) -}}

@@ -1,0 +1,18 @@
+{{- $src := .cover -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- if eq (printf "%T" $src) "string" -}}
+  {{- $src = relURL $src -}}
+{{- else -}}
+  {{- $image := $src -}}
+  {{- if in (slice "jpeg" "png" "gif" "webp") $image.MediaType.SubType -}}
+    {{- /* Hugo 0.147.5 requires Extended for WebP output. */ -}}
+    {{- if or hugo.IsExtended (ne $image.MediaType.SubType "webp") -}}
+      {{- $image = $image.Resize .size -}}
+    {{- end -}}
+    {{- $width = $image.Width -}}
+    {{- $height = $image.Height -}}
+  {{- end -}}
+  {{- $src = $image.Permalink -}}
+{{- end -}}
+<img class="{{ .class }}" src="{{ $src }}" alt="{{ .alt }}"{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}>
