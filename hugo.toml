@@ -1,5 +1,6 @@
 baseURL      = 'https://verniy.site/'
 languageCode = 'zh-CN'
+hasCJKLanguage = true
 title        = 'VERNIY.SITE'
 
 summaryLength = 20
@@ -10,6 +11,7 @@ summaryLength = 20
 [params]
   description  = '包罗万象，举一...然而没有千从'
   mainSections = 'posts'
+  readingSpeed = 350 # Estimated Chinese characters per minute
 
   # Author Information
   [params.author]

@@ -24,13 +24,14 @@
           {{- end }}
         {{ end -}}
 
-        <ul class="flex items-center space-x-4 flex-nowrap whitespace-nowrap overflow-x-auto text-sm text-zinc-600 dark:text-zinc-400">
+        <ul class="flex flex-wrap items-center gap-x-4 text-sm text-zinc-600 dark:text-zinc-400">
           <li class="font-semibold text-zinc-800 dark:text-zinc-200">{{ .Site.Params.Author.name }}</li>
           <li class="before:content-['•'] before:mr-2 before:opacity-50">
             <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}">{{ .Date.Format "2006-01-02" }}</time>
           </li>
           <li class="before:content-['•'] before:mr-2 before:opacity-50">
-            {{ .ReadingTime }} min read
+            {{- $minutes := add 1 (div (sub .WordCount 1) site.Params.readingSpeed) -}}
+            {{ lang.FormatNumber 0 .WordCount }} 字 · 预计阅读 {{ $minutes }} 分钟
           </li>
         </ul>
       </div>
